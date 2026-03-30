@@ -1,0 +1,24 @@
+{
+  "name": "anime-strikers",
+  "version": "1.0.0",
+  "description": "Anime Strikers 3v3 - A blockchain-powered football game",
+  "scripts": {
+    "compile": "hardhat compile",
+    "node": "hardhat node",
+    "deploy": "hardhat run scripts/deploy.js --network localhost",
+    "serve": "python3 -m http.server 3000 --directory frontend",
+    "server": "node server.js",
+    "dev": "node server.js & python3 -m http.server 3000 --directory frontend"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "hardhat": "^2.28.6"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "ws": "^8.20.0"
+  }
+}

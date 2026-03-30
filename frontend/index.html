@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime Strikers 3v3</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.ethers.org/lib/ethers-6.umd.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header id="top-bar">
+      <h1 class="logo">ANIME STRIKERS</h1>
+      <div class="header-right">
+        <span id="wallet-address" class="wallet-addr"></span>
+        <button id="btn-connect" class="btn btn-wallet">Connect Wallet</button>
+        <button id="btn-collection" class="btn btn-secondary" style="display:none">Collection</button>
+      </div>
+    </header>
+
+    <div id="screens">
+      <!-- TITLE SCREEN -->
+      <section id="screen-title" class="screen active">
+        <div class="title-content">
+          <div class="title-logo">
+            <h2>ANIME<br>STRIKERS</h2>
+            <p class="subtitle">3v3 Football</p>
+          </div>
+          <div class="title-actions">
+            <button id="btn-quickplay" class="btn btn-primary btn-large">Quick Play</button>
+            <p class="hint">Play with all 12 characters, no wallet needed</p>
+            <div class="divider"><span>or</span></div>
+            <button id="btn-multiplayer" class="btn btn-multi btn-large">Online Match</button>
+            <p class="hint">Play 1v1 against another player over the internet</p>
+            <div class="divider"><span>or</span></div>
+            <button id="btn-connect-title" class="btn btn-wallet btn-large" onclick="document.getElementById('btn-connect').click()">
+              Connect Wallet
+            </button>
+            <p class="hint">Collect NFT character cards and build your team</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLLECTION SCREEN -->
+      <section id="screen-collection" class="screen">
+        <div class="screen-header">
+          <button id="btn-back-title" class="btn btn-small">&larr; Back</button>
+          <h2>Your Collection</h2>
+          <div>
+            <button id="btn-mint-starter" class="btn btn-accent">Mint Starter Pack</button>
+            <button id="btn-mint-new" class="btn btn-secondary">Mint Character</button>
+          </div>
+        </div>
+        <div id="collection-grid" class="card-grid"></div>
+        <div class="collection-footer">
+          <button id="btn-go-teamselect" class="btn btn-primary" onclick="document.getElementById('btn-quickplay').click()">Build Team & Play</button>
+        </div>
+      </section>
+
+      <!-- TEAM SELECT SCREEN -->
+      <section id="screen-teamselect" class="screen">
+        <div class="screen-header">
+          <button id="btn-back-collection" class="btn btn-small">&larr; Back</button>
+          <h2>Select Your Team</h2>
+          <button id="btn-start-match" class="btn btn-primary" disabled>Start Match</button>
+        </div>
+        <div id="selected-team" class="selected-display"></div>
+        <div id="teamselect-grid" class="card-grid"></div>
+      </section>
+
+      <!-- MULTIPLAYER LOBBY SCREEN -->
+      <section id="screen-lobby" class="screen">
+        <div class="screen-header">
+          <button id="btn-lobby-back" class="btn btn-small">&larr; Back</button>
+          <h2>Online Match</h2>
+          <div></div>
+        </div>
+        <div class="lobby-content">
+          <div class="lobby-option">
+            <h3>Create Room</h3>
+            <p>Start a new match and invite a friend</p>
+            <div id="create-room-area">
+              <button id="btn-create-room" class="btn btn-primary">Create Room</button>
+            </div>
+          </div>
+          <div class="lobby-divider">
+            <span>vs</span>
+          </div>
+          <div class="lobby-option">
+            <h3>Join Room</h3>
+            <p>Enter a room code to join an existing match</p>
+            <div id="join-room-area" class="join-area">
+              <input type="text" id="input-room-code" placeholder="ROOM CODE" maxlength="6" class="room-code-input" />
+              <button id="btn-join-room" class="btn btn-primary">Join</button>
+            </div>
+          </div>
+        </div>
+        <div id="lobby-status" class="lobby-status"></div>
+      </section>
+
+      <!-- MULTIPLAYER WAITING SCREEN -->
+      <section id="screen-waiting" class="screen">
+        <div class="waiting-content">
+          <h2>Room Created</h2>
+          <div class="room-code-display">
+            <span class="room-label">Share this code with your opponent:</span>
+            <div id="display-room-code" class="room-code-big">------</div>
+          </div>
+          <div class="waiting-spinner">
+            <div class="spinner"></div>
+            <p>Waiting for opponent to join...</p>
+          </div>
+          <button id="btn-cancel-room" class="btn btn-secondary">Cancel</button>
+        </div>
+      </section>
+
+      <!-- MULTIPLAYER TEAM SELECT SCREEN -->
+      <section id="screen-mp-teamselect" class="screen">
+        <div class="screen-header">
+          <button id="btn-mp-back" class="btn btn-small">&larr; Leave</button>
+          <h2>Pick Your Team</h2>
+          <div id="mp-opponent-status" class="mp-status">Selecting...</div>
+        </div>
+        <div class="mp-info">
+          <p>Select 3 characters for your online match</p>
+        </div>
+        <div id="mp-selected-team" class="selected-display"></div>
+        <div id="mp-teamselect-grid" class="card-grid"></div>
+        <div class="mp-start-area">
+          <button id="btn-mp-start" class="btn btn-primary btn-large">Start Match</button>
+        </div>
+      </section>
+
+      <!-- RESULTS SCREEN -->
+      <section id="screen-results" class="screen">
+        <div class="results-content">
+          <h2 id="result-title" class="result-win">VICTORY!</h2>
+          <div id="result-score" class="result-score">2 - 1</div>
+          <div id="result-stats" class="result-stats"></div>
+          <div class="result-actions">
+            <button id="btn-mint-reward" class="btn btn-accent" style="display:none">Claim Reward NFT</button>
+            <button id="btn-play-again" class="btn btn-primary">Play Again</button>
+            <button id="btn-back-menu" class="btn btn-secondary">Main Menu</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <canvas id="game-canvas" style="display:none"></canvas>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
